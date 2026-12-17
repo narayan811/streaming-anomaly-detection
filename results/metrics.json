@@ -1,0 +1,351 @@
+{
+  "bench": [
+    {
+      "window": 8,
+      "deque_us": 0.2644250999992437,
+      "brute_force_us": 0.14217830000120557
+    },
+    {
+      "window": 32,
+      "deque_us": 0.26713759999665854,
+      "brute_force_us": 0.40840000000343935
+    },
+    {
+      "window": 128,
+      "deque_us": 0.26408504999722027,
+      "brute_force_us": 1.2991446499995618
+    },
+    {
+      "window": 512,
+      "deque_us": 0.26377075000141303,
+      "brute_force_us": 4.765367900000683
+    },
+    {
+      "window": 2048,
+      "deque_us": 0.2838199999985136,
+      "brute_force_us": 18.97954799999866
+    }
+  ],
+  "baseline_k": {
+    "static": 3.0,
+    "rolling": 2.5
+  },
+  "synthetic": {
+    "Autoencoder + reservoir retraining": {
+      "events": 150,
+      "detected": 148,
+      "alerts": 165,
+      "false_alerts": 17,
+      "recall": 0.987,
+      "precision": 0.897,
+      "f1": 0.94
+    },
+    "Autoencoder, trained once": {
+      "events": 150,
+      "detected": 115,
+      "alerts": 124,
+      "false_alerts": 9,
+      "recall": 0.767,
+      "precision": 0.927,
+      "f1": 0.839
+    },
+    "Rolling z-score": {
+      "events": 150,
+      "detected": 97,
+      "alerts": 98,
+      "false_alerts": 1,
+      "recall": 0.647,
+      "precision": 0.99,
+      "f1": 0.782
+    },
+    "Static z-score": {
+      "events": 150,
+      "detected": 75,
+      "alerts": 83,
+      "false_alerts": 8,
+      "recall": 0.5,
+      "precision": 0.904,
+      "f1": 0.644
+    }
+  },
+  "synthetic_by_kind": {
+    "Autoencoder + reservoir retraining": {
+      "spike": "29/30",
+      "level_shift": "30/30",
+      "noise_burst": "29/30",
+      "stuck": "30/30",
+      "ramp": "30/30"
+    },
+    "Rolling z-score": {
+      "spike": "26/30",
+      "level_shift": "23/30",
+      "noise_burst": "22/30",
+      "stuck": "0/30",
+      "ramp": "26/30"
+    },
+    "Static z-score": {
+      "spike": "23/30",
+      "level_shift": "16/30",
+      "noise_burst": "14/30",
+      "stuck": "0/30",
+      "ramp": "22/30"
+    },
+    "Autoencoder, trained once": {
+      "spike": "25/30",
+      "level_shift": "20/30",
+      "noise_burst": "20/30",
+      "stuck": "26/30",
+      "ramp": "24/30"
+    }
+  },
+  "latency_us_per_update": 82.8,
+  "nab": {
+    "machine_temperature_system_failure": {
+      "warmup": 3404,
+      "windows": [
+        [
+          2126,
+          2692
+        ],
+        [
+          3703,
+          4269
+        ],
+        [
+          16057,
+          16623
+        ],
+        [
+          19232,
+          19798
+        ]
+      ],
+      "methods": {
+        "Autoencoder + reservoir retraining": {
+          "events": 3,
+          "detected": 3,
+          "alerts": [
+            3733,
+            4021,
+            7184,
+            11669,
+            12828,
+            15183,
+            16482,
+            18046,
+            19775
+          ],
+          "false_alerts": 5,
+          "recall": 1.0,
+          "precision": 0.444,
+          "f1": 0.615,
+          "first_hit": [
+            0.05,
+            0.75,
+            0.96
+          ]
+        },
+        "Autoencoder, trained once": {
+          "events": 3,
+          "detected": 2,
+          "alerts": [
+            3733,
+            4021,
+            11668,
+            15181,
+            17906,
+            19776
+          ],
+          "false_alerts": 3,
+          "recall": 0.667,
+          "precision": 0.5,
+          "f1": 0.571,
+          "first_hit": [
+            0.05,
+            null,
+            0.96
+          ]
+        },
+        "Rolling z-score": {
+          "events": 3,
+          "detected": 3,
+          "alerts": [
+            3406,
+            3722,
+            4873,
+            5179,
+            5700,
+            6237,
+            6693,
+            6981,
+            8009,
+            8351,
+            8771,
+            9389,
+            9677,
+            10100,
+            10563,
+            11480,
+            11936,
+            12478,
+            12818,
+            13337,
+            13846,
+            14464,
+            14918,
+            15465,
+            15828,
+            16332,
+            17606,
+            17898,
+            18393,
+            18927,
+            19772,
+            20151,
+            20474,
+            20777,
+            21402,
+            21835,
+            22263,
+            22559
+          ],
+          "false_alerts": 35,
+          "recall": 1.0,
+          "precision": 0.079,
+          "f1": 0.146,
+          "first_hit": [
+            0.03,
+            0.49,
+            0.95
+          ]
+        },
+        "Static z-score": {
+          "events": 3,
+          "detected": 2,
+          "alerts": [
+            3962,
+            19354,
+            19642
+          ],
+          "false_alerts": 0,
+          "recall": 0.667,
+          "precision": 1.0,
+          "f1": 0.8,
+          "first_hit": [
+            0.46,
+            null,
+            0.22
+          ]
+        }
+      }
+    },
+    "ambient_temperature_system_failure": {
+      "warmup": 1090,
+      "windows": [
+        [
+          3540,
+          3902
+        ],
+        [
+          5999,
+          6361
+        ]
+      ],
+      "methods": {
+        "Autoencoder + reservoir retraining": {
+          "events": 2,
+          "detected": 0,
+          "alerts": [],
+          "false_alerts": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "first_hit": [
+            null,
+            null
+          ]
+        },
+        "Autoencoder, trained once": {
+          "events": 2,
+          "detected": 0,
+          "alerts": [],
+          "false_alerts": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "first_hit": [
+            null,
+            null
+          ]
+        },
+        "Rolling z-score": {
+          "events": 2,
+          "detected": 2,
+          "alerts": [
+            1426,
+            1772,
+            1973,
+            2115,
+            2281,
+            2386,
+            2469,
+            2593,
+            2681,
+            2822,
+            2894,
+            3124,
+            3228,
+            3396,
+            3529,
+            3679,
+            3996,
+            4200,
+            4522,
+            4641,
+            4824,
+            5036,
+            5254,
+            5364,
+            5479,
+            5716,
+            6170,
+            6703,
+            6789
+          ],
+          "false_alerts": 27,
+          "recall": 1.0,
+          "precision": 0.069,
+          "f1": 0.129,
+          "first_hit": [
+            0.38,
+            0.47
+          ]
+        },
+        "Static z-score": {
+          "events": 2,
+          "detected": 2,
+          "alerts": [
+            3679,
+            3751,
+            4224,
+            5717,
+            6167,
+            6346,
+            6703,
+            6872,
+            7019,
+            7169
+          ],
+          "false_alerts": 6,
+          "recall": 1.0,
+          "precision": 0.4,
+          "f1": 0.571,
+          "first_hit": [
+            0.38,
+            0.46
+          ]
+        }
+      }
+    }
+  }
+}
